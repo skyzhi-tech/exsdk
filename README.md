@@ -1,15 +1,15 @@
 # exsdk — 易行量化 Python 期货与期权量化 SDK
 
-> **本地直连任意 CTP · 自带全市场历史 K 线与 9999 主连 · 轻量 Python SDK**
+> **本地直连任意 CTP · 全市场实时行情与历史 K 线（含 9999 主连）· 轻量 Python SDK**
 >
-> *Lightweight Python SDK for China futures & options quantitative trading — local direct CTP connection, built-in full-market historical K-lines, 9999 main continuous contracts, and real-time market data.*
+> *Lightweight Python SDK for China futures & options quantitative trading — local direct CTP connection, real-time quotes/ticks & K-lines, full-market historical K-lines, and 9999 main continuous contracts.*
 
 **exsdk（易行量化）** 是由天至科技（[skyzhi.com](https://skyzhi.com)）提供的中国期货与期权量化 Python SDK。它采用极简同步事件驱动模型（`ExApi` + `watch_*` + `wait_update`），同时提供**全市场实时行情 / Tick / K 线**、**按交易日批量下载历史 K 线（含 `9999` 主连）**以及**本机直连任意 CTP 期货柜台交易**能力，开箱即用，无需搭建重型量化框架。
 
 ## 核心卖点
 
 - **本地直连任意 CTP**：交易密码仅保留在本地，通过 `CtpAccount` 直连任意支持 CTP 协议的期货公司交易前置（兼容实盘生产环境与 SimNow 等测评/仿真前置），实时同步账户资金、持仓、委托与成交回报。
-- **自带全市场历史 K 线与 9999 主连**：内置全市场期货具体合约与 `9999` 主力连续合约历史 K 线，覆盖 `1m`、`5m`、`10m`、`15m`、`30m`、`1h`、`4h`、`1d`、`1w`、`mn` 全部 10 个周期，支持 `pandas.DataFrame` 批量下载与 CSV 一键导出。
+- **自带全市场实时行情、历史 K 线与 9999 主连**：内置全市场期货与期权实时盘口（`watch_quote`）、逐笔成交（`watch_tick`），以及期货合约与 `9999` 主力连续合约的实时/历史 K 线（覆盖 `1m`、`5m`、`10m`、`15m`、`30m`、`1h`、`4h`、`1d`、`1w`、`mn` 全部 10 个周期），支持 `pandas.DataFrame` 批量下载与 CSV 一键导出。
 - **轻量 Python SDK**：基于 `ExApi` 统一入口，上下文管理器自动回收资源，几行 Python 代码即可完成历史数据回测导出、实时盯盘监控与 CTP 实盘/仿真对接。
 
 ## 规格与环境要求
